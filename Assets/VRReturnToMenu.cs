@@ -20,6 +20,9 @@ public class VRReturnToMenu : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [Header("Telemetría")]
     [SerializeField] private DriveUploader driveUploader;
 
+    [Header("Eventos de usuario")]
+    [SerializeField] private UserEventLogger eventLogger;
+
     private bool isGazing = false;
     private float gazeTimer = 0f;
 
@@ -65,6 +68,8 @@ public class VRReturnToMenu : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void ExecuteReturnToMenu()
     {
+        eventLogger?.LogEvent("menu_regreso");
+
         // 1. Cambiar el Skybox de vuelta al material inicial
         if (matInicio != null)
         {

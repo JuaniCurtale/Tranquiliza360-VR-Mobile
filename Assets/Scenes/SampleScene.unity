@@ -789,9 +789,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Elije tu meditacion mantiene la mirada por unos segundos en la esfera.
-
-    1. Playa 2. Costa 3.Estrellas'
+  m_text: "Eleg\xED tu meditaci\xF3n: manten\xE9 la mirada en una esfera durante unos segundos.\n1. Playa   2. Costa   3. Estrellas"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -982,6 +980,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8efb974ea075d743b58d01e7605a1e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GyroVR
+  lookTarget: {fileID: 0}
+  dragSensitivity: 0.15
 --- !u!82 &571876682
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1104,8 +1104,10 @@ MonoBehaviour:
   textoInstrucciones: {fileID: 559522926}
   audioSource: {fileID: 571876682}
   mainCamera: {fileID: 11055433}
+  eventLogger: {fileID: 1828601337}
   punteroCarga: {fileID: 0}
   rayDistance: 20
+  botonMenu: {fileID: 0}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1261,8 +1263,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRTelemetryLogger
   vrCamera: {fileID: 11055431}
-  uploader: {fileID: 223974227}
   intervalSeconds: 1
+  imuUpdateInterval: 0.01
 --- !u!1 &786377315
 GameObject:
   m_ObjectHideFlags: 0
@@ -1621,6 +1623,65 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1828601335
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1828601338}
+  - component: {fileID: 1828601337}
+  - component: {fileID: 1828601336}
+  m_Layer: 0
+  m_Name: UserEventLogger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1828601336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828601335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 720849d3dc74a9741a7458bf367c17cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DriveUploader
+--- !u!114 &1828601337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828601335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 845a9445529f9e5429024ed1d69fba33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UserEventLogger
+  fileName: user_events_log.csv
+  driveUploader: {fileID: 223974227}
+--- !u!4 &1828601338
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828601335}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.5, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1634,3 +1695,4 @@ SceneRoots:
   - {fileID: 1798282311}
   - {fileID: 782628378}
   - {fileID: 223974228}
+  - {fileID: 1828601338}
